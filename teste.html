@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM - Mega Mordida</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header com logo no canto superior esquerdo */
+        header {
+            padding: 20px 0;
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width:170px;
+            height:170px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #eee;
+        }
+        
+        .logo-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-mega {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #333;
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-mordida {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff6600;
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Navegação */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6600;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ff6600;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-nav {
+            background-color: #ff6600;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-nav:hover {
+            background-color: #e55a00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.2);
+        }
+        
+        .menu-toggle {
+    display: block;
+    position: absolute;  /* Posicionamento absoluto */
+    right: 20px;         /* Distância da direita */
+    top: 50%;           /* Centraliza verticalmente */
+    transform: translateY(-50%); /* Ajuste fino do centro */
+    z-index: 1001;      /* Garante que fique acima de outros elementos */
+}
+
+.header-container {
+    position: relative;  /* Necessário para o posicionamento absoluto do menu-toggle */
+}
+        
+        /* Carrossel Hero */
+        .hero-carousel {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            max-width: 600px;
+            border-radius: 10px;
+            margin-left: 100px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .carousel-content h1 .mega {
+            color: #333;
+            display: block;
+        }
+        
+        .carousel-content h1 .mordida {
+            color: #ff6600;
+            display: block;
+        }
+        
+        .carousel-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6600;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #ff6600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: white;
+            color: #ff6600;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background-color: #ff6600;
+            transform: scale(1.2);
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        
+        .carousel-nav button {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            pointer-events: all;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-nav button:hover {
+            background-color: #ff6600;
+            color: white;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-item {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 102, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #ff6600;
+            font-size: 2rem;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* Menu Preview */
+        .menu-preview {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .menu-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-item-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.1);
+        }
+        
+        .menu-item-content {
+            padding: 25px;
+            background-color: white;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .menu-item p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            color: #ff6600;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        /* Estilos para o cardápio de açaí */
+/* Estilos para o cardápio de açaí */
+.acai-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+}
+
+/* Responsividade para o cardápio de açaí */
+@media (max-width: 992px) {
+    .acai-menu {
+        grid-column: span 3 !important;
+    }
+    
+    .acai-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .acai-menu {
+        grid-column: span 1 !important;
+        padding: 20px !important;
+    }
+    
+    .acai-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .acai-menu h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Ajuste dos botões em mobile */
+    .btn-acai, .btn-3l {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+        padding: 10px 20px !important;
+        font-size: 1rem !important;
+    }
+    
+    /* Ajuste do botão de 3 litros para mobile */
+    .btn-3l {
+        order: -1; /* Coloca o botão de 3L primeiro em mobile */
+    }
+    
+    /* Container flex para os botões em mobile */
+    .acai-menu > div:last-child > div:last-child {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    /* Ajuste do texto de informações */
+    .acai-menu > div:last-child > div:first-child {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    /* Ajuste das badges */
+    .acai-badge {
+        font-size: 0.7rem !important;
+        padding: 2px 8px !important;
+    }
+    
+    /* Ajuste dos preços */
+    .acai-price {
+        font-size: 0.9rem !important;
+        padding: 4px 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .acai-img {
+        height: 120px !important;
+    }
+    
+    .acai-item h3 {
+        font-size: 1.1rem !important;
+    }
+    
+    .acai-item p {
+        font-size: 0.9rem !important;
+    }
+    
+    /* Botões ainda mais compactos em telas muito pequenas */
+    .btn-acai, .btn-3l {
+        padding: 8px 15px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .btn-acai i, .btn-3l i {
+        margin-right: 5px !important;
+    }
+}
+
+/* Hover effects para os botões */
+.btn-acai:hover {
+    background-color: #f0e6ff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+}
+
+.btn-3l:hover {
+    background-color: #ff1a53 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+}
+        
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-img {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            background-color: #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .footer-logo-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo-text .mega {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-logo-text .mordida {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6600;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ff6600;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: #ff6600;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: #ff6600;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .carousel-content {
+                margin-left: 50px;
+                max-width: 500px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                visibility: hidden;
+                z-index: 99;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .hero-carousel {
+                height: 500px;
+            }
+            
+            .carousel-content {
+                margin: 0 auto;
+                max-width: 90%;
+                padding: 30px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-img {
+                width: 60px;
+                height: 60px;
+                margin-right: 10px;
+            }
+            
+            .logo-mega, .logo-mordida {
+                font-size: 1.5rem;
+            }
+            
+            .hero-carousel {
+                height: 400px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com logo no canto superior esquerdo -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo-img">
+                    <!-- Espaço para a logo -->
+                    <img src="/img/logoup.png" alt="Logo MM Mega Mordida" id="logo-image">
+                </div>
+                <div class="logo-text">
+                    <div class="logo-mega">Mega</div>
+                    <div class="logo-mordida">Mordida</div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#menu">Cardápio</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#pedido" class="btn-nav">Pedir Agora</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrossel Hero -->
+    <section class="hero-carousel" id="home">
+        <!-- Slide 1 -->
+        <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+            <div class="carousel-content">
+                <h1>
+                    <span class="mega">Mega</span>
+                    <span class="mordida">Mordida</span>
+                </h1>
+                <p>O hambúrguer mais gigante e saboroso que você já experimentou! Uma explosão de sabores em cada camada, preparado com ingredientes selecionados.</p>
+                <a href="#pedido" class="btn">Experimente Agora</a>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80');">
+            <div class="carousel-content">
+                <h1>
+                    <span class="mega">Ingredientes</span>
+                    <span class="mordida">Frescos</span>
+                </h1>
+                <p>Selecionamos apenas os melhores ingredientes, sempre frescos e de alta qualidade para garantir o melhor sabor em cada mordida.</p>
+                <a href="#menu" class="btn">Ver Cardápio</a>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80');">
+            <div class="carousel-content">
+                <h1>
+                    <span class="mega">Promoção</span>
+                    <span class="mordida">Especial</span>
+                </h1>
+                <p>Esta semana temos uma promoção especial! Compre um Mega Mordida e ganhe uma porção de batatas fritas. Aproveite!</p>
+                <a href="#pedido" class="btn">Aproveitar Oferta</a>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');">
+            <div class="carousel-content">
+                <h1>
+                    <span class="mega">Entrega</span>
+                    <span class="mordida">Rápida</span>
+                </h1>
+                <p>Entregamos em toda a cidade em até 30 minutos! Peça agora e receba seu Mega Mordida quentinho e saboroso.</p>
+                <a href="#pedido" class="btn">Fazer Pedido</a>
+            </div>
+        </div>
+        
+        <!-- Indicadores do carrossel -->
+        <div class="carousel-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+        </div>
+        
+        <!-- Navegação do carrossel -->
+        <div class="carousel-nav">
+            <button id="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button id="next-slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="sobre">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que escolher o Mega Mordida?</h2>
+                <p>Descubra o que torna nosso hambúrguer uma experiência única</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-hamburger"></i>
+                    </div>
+                    <h3>Tamanho Mega</h3>
+                    <p>Nosso hambúrguer é verdadeiramente gigante, com 250g de pura carne suculenta e ingredientes frescos.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire-alt"></i>
+                    </div>
+                    <h3>Sabor Explosivo</h3>
+                    <p>Uma combinação única de temperos e molhos especiais que criam uma explosão de sabores a cada mordida.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Ingredientes Frescos</h3>
+                    <p>Selecionamos apenas os melhores ingredientes, sempre frescos e de alta qualidade para garantir o melhor sabor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview -->
+    
+<!-- Menu Preview -->
+<section class="menu-preview" id="menu">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nossas Especialidades</h2>
+            <p>Conheça os hambúrgueres que vão fazer você se apaixonar</p>
+        </div>
+        
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mega Mordida Clássico">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Mega Mordida Clássico</h3>
+                    <p>Nosso carro-chefe: 250g de carne, queijo cheddar, bacon, alface, tomate e molho especial.</p>
+                    <div class="price">R$ 34,90</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mega Mordida Clássico">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Double Cheese Mordida</h3>
+                    <p>Dois hambúrgueres, duplo queijo cheddar, cebola caramelizada e molho barbecue.</p>
+                    <div class="price">R$ 39,90</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Bacon Mordida">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Bacon Mordida</h3>
+                    <p>Tripla camada de bacon crocante, queijo eunho, cebola roxa e maionese de bacon.</p>
+                    <div class="price">R$ 37,90</div>
+                </div>
+            </div>
+            
+            <!-- Mini cardápio de Açaí -->
+            <div class="acai-menu" style="grid-column: span 3; background: linear-gradient(135deg, #6a11cb 0%, #8a2be2 100%); border-radius: 15px; padding: 30px; margin-top: 20px; box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2); position: relative; overflow: hidden;">
+                <!-- Elemento decorativo -->
+                <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background-color: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+                <div style="position: absolute; bottom: -80px; left: -80px; width: 250px; height: 250px; background-color: rgba(255, 255, 255, 0.05); border-radius: 50%;"></div>
+                
+                <div style="display: flex; align-items: center; margin-bottom: 25px; position: relative; z-index: 1;">
+                    <div style="background-color: rgba(255, 255, 255, 0.2); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20px;">
+                        <i class="fas fa-seedling" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h2 style="color: white; font-size: 2rem; margin: 0;">Cardápio de Açaí</h2>
+                </div>
+                
+                <div class="acai-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; position: relative; z-index: 1;">
+                    <!-- Item 1 -->
+                    <div class="acai-item" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 20px; transition: transform 0.3s ease; overflow: hidden;">
+                        <div class="acai-img" style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; background-color: #f0e6ff; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Açaí Tradicional" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="color: #6a11cb; margin: 0; font-size: 1.2rem;">Açaí Tradicional</h3>
+                            <span class="acai-price" style="background-color: #6a11cb; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; white-space: nowrap;">R$ 16,90</span>
+                        </div>
+                        <p style="color: #555; margin-bottom: 10px; font-size: 0.95rem;">Açaí puro, granola, banana e mel.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 0.9rem; color: #8a2be2;">
+                                <i class="fas fa-weight" style="margin-right: 5px;"></i> 500ml
+                            </div>
+                            <div class="acai-badge" style="background-color: #ffcc00; color: #333; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-star" style="margin-right: 3px;"></i> Mais pedido
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="acai-item" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 20px; transition: transform 0.3s ease; overflow: hidden;">
+                        <div class="acai-img" style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; background-color: #f0e6ff; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Açaí Energético" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="color: #6a11cb; margin: 0; font-size: 1.2rem;">Açaí Energético</h3>
+                            <span class="acai-price" style="background-color: #6a11cb; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; white-space: nowrap;">R$ 21,90</span>
+                        </div>
+                        <p style="color: #555; margin-bottom: 10px; font-size: 0.95rem;">Açaí, granola, banana, morango, leite condensado e paçoca.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 0.9rem; color: #8a2be2;">
+                                <i class="fas fa-weight" style="margin-right: 5px;"></i> 700ml
+                            </div>
+                            <div class="acai-badge" style="background-color: #00cc66; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-bolt" style="margin-right: 3px;"></i> Energia
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="acai-item" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 20px; transition: transform 0.3s ease; overflow: hidden;">
+                        <div class="acai-img" style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; background-color: #f0e6ff; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Açaí Fitness" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="color: #6a11cb; margin: 0; font-size: 1.2rem;">Açaí Fitness</h3>
+                            <span class="acai-price" style="background-color: #6a11cb; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; white-space: nowrap;">R$ 19,90</span>
+                        </div>
+                        <p style="color: #555; margin-bottom: 10px; font-size: 0.95rem;">Açaí, granola sem açúcar, banana, whey protein e mel.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 0.9rem; color: #8a2be2;">
+                                <i class="fas fa-weight" style="margin-right: 5px;"></i> 600ml
+                            </div>
+                            <div class="acai-badge" style="background-color: #3366ff; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-dumbbell" style="margin-right: 3px;"></i> Fitness
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="acai-item" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 20px; transition: transform 0.3s ease; overflow: hidden;">
+                        <div class="acai-img" style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; background-color: #f0e6ff; display: flex; align-items: center; justify-content: center;">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Açaí Mega Mordida" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="color: #6a11cb; margin: 0; font-size: 1.2rem;">Açaí Mega Mordida</h3>
+                            <span class="acai-price" style="background-color: #6a11cb; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; white-space: nowrap;">R$ 24,90</span>
+                        </div>
+                        <p style="color: #555; margin-bottom: 10px; font-size: 0.95rem;">Açaí, todas as frutas, granola, leite condensado, paçoca, nutella e castanhas.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 0.9rem; color: #8a2be2;">
+                                <i class="fas fa-weight" style="margin-right: 5px;"></i> 1L
+                            </div>
+                            <div class="acai-badge" style="background-color: #ff3366; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-crown" style="margin-right: 3px;"></i> Premium
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: relative; z-index: 1;">
+                    <div style="color: white; font-size: 1.1rem; display: flex; align-items: center; margin-bottom: 15px;">
+                        <i class="fas fa-info-circle" style="margin-right: 10px; font-size: 1.3rem;"></i>
+                        <span>Todos os açaís acompanham 3 complementos à sua escolha</span>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn-acai" style="background-color: white; color: #6a11cb; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center;">
+                            <i class="fas fa-shopping-cart" style="margin-right: 10px;"></i> Pedir Açaí
+                        </button>
+                        
+                        <button class="btn-3l" style="background-color: #ff3366; color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; white-space: nowrap;">
+                            <i class="fas fa-wine-bottle" style="margin-right: 10px;"></i> Pote 3 Litros
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Promoção especial -->
+                <div style="background-color: rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 15px; margin-top: 20px; position: relative; z-index: 1; border-left: 4px solid #ffcc00;">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-gift" style="color: #ffcc00; font-size: 1.5rem; margin-right: 15px;"></i>
+                        <div>
+                            <h4 style="color: white; margin: 0 0 5px 0;">Promoção Especial!</h4>
+                            <p style="color: rgba(255, 255, 255, 0.9); margin: 0; font-size: 0.95rem;">Compre 2 açaís e ganhe 50% de desconto no terceiro!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="footer-logo-img">
+                            <img src="/img/logoup.png" alt="Logo MM">
+                        </div>
+                        <div class="footer-logo-text">
+                            <div class="mega">Mega</div>
+                            <div class="mordida">Mordida</div>
+                        </div>
+                    </div>
+                    <p style="color: #ccc;">O hambúrguer mais gigante e saboroso da cidade. Uma experiência única a cada mordida.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#menu">Cardápio</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Horário de Funcionamento</h3>
+                    <ul style="color: #ccc;">
+                        <li>Segunda a Sexta: 11h às 22h</li>
+                        <li>Sábado: 11h às 23h</li>
+                        <li>Domingo: 12h às 21h</li>
+                        <li>Feriados: 12h às 20h</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="pedido">
+                    <h3>Faça seu Pedido</h3>
+                    <ul style="color: #ccc;">
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: #ff6600;"></i> (11) 9999-8888</li>
+                        <li><i class="fab fa-whatsapp" style="margin-right: 10px; color: #ff6600;"></i> (11) 9999-7777</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #ff6600;"></i>Santa M</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px; color: #ff6600;"></i> Entrega: 30-45 min</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Mega Mordida. Todos os direitos reservados. | Desenvolvido com ❤️ para amantes de hambúrguer e Açaí</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+        
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                // Alterna o ícone entre barras e X
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('#main-nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    // Volta o ícone para barras
+                    const icon = menuToggle.querySelector('i');
+                    if (icon.classList.contains('fa-times')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            });
+        }
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Order button alert
+        const orderButtons = document.querySelectorAll('a[href="#pedido"]');
+        orderButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#pedido') {
+                    e.preventDefault();
+                    alert('Para fazer seu pedido:\n\nLigue para (11) 9999-8888\nOu envie mensagem no WhatsApp: (11) 9999-7777\n\nEstamos prontos para atender você!');
+                    
+                    const targetElement = document.getElementById('pedido');
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Carousel functionality
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        // Function to show a specific slide
+        function showSlide(index) {
+            // Remove active class from all slides and indicators
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Adjust index if out of bounds
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+            
+            // Add active class to current slide and indicator
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+        
+        // Function to go to next slide
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Function to go to previous slide
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Start automatic sliding
+        function startCarousel() {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+        
+        // Stop automatic sliding
+        function stopCarousel() {
+            clearInterval(slideInterval);
+        }
+        
+        // Event listeners for carousel controls
+        prevButton.addEventListener('click', () => {
+            prevSlide();
+            stopCarousel();
+            startCarousel();
+        });
+        
+        nextButton.addEventListener('click', () => {
+            nextSlide();
+            stopCarousel();
+            startCarousel();
+        });
+        
+        // Event listeners for indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+                stopCarousel();
+                startCarousel();
+            });
+        });
+        
+        // Pause carousel on hover
+        const carousel = document.querySelector('.hero-carousel');
+        carousel.addEventListener('mouseenter', stopCarousel);
+        carousel.addEventListener('mouseleave', startCarousel);
+        
+        // Initialize carousel
+        showSlide(0);
+        startCarousel();
+        
+        // Function to change logo image
+        function changeLogoImage(imageUrl) {
+            const logoImage = document.getElementById('logo-image');
+            const footerLogoImage = document.querySelector('.footer-logo-img img');
+            
+            if (imageUrl) {
+                logoImage.src = imageUrl;
+                footerLogoImage.src = imageUrl;
+            }
+        }
+        
+        // Example of how to change the logo (you can call this function with your logo URL)
+        // changeLogoImage('https://exemplo.com/sua-logo.png');
+    </script>
+</body>
+</html>

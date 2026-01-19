@@ -1,0 +1,142 @@
+PASSO A PASSO PARA CALCULAR A MARGEM DE LUCRO
+
+Existem 3 tipos de custo que você precisa entender:
+
+1️⃣ Custo do Produto (CP)
+
+É quanto custa para você produzir 1 unidade do lanche ou bebida.
+
+Inclui:
+
+ingredientes (pão, carne, queijo, molhos etc.)
+
+embalagem
+
+gás proporcional
+
+óleo usado
+
+energia usada na produção
+
+taxa iFood por pedido (se for venda no app)
+
+👉 Exemplo:
+Hambúrguer custa R$ 8,50 de ingredientes + R$ 1,00 embalagem = R$ 9,50.
+
+2️⃣ Custo Fixo Mensal (CF)
+
+São os gastos que não mudam conforme a quantidade produzida:
+
+aluguel (se tiver)
+
+internet
+
+água, luz
+
+taxas do MEI (DAS)
+
+mensalidade do iFood (se tiver plano)
+
+compras de limpeza
+
+gás do mês
+
+manutenção
+
+Exemplo: seus custos fixos somam: R$ 800/mês
+
+Depois você divide pelo número de pedidos mensais.
+
+Se você vende 200 lanches/mês:
+👉 Custo fixo por lanche = 800 ÷ 200 = R$ 4,00
+
+3️⃣ Custo Variável (CV)
+
+É a taxa por pedido (iFood ou cartão)
+
+taxa iFood por entrega
+
+taxa de cartão (2% a 4%)
+
+taxas de embalagem que variam
+
+Exemplo:
+
+Pedido no iFood: 23% de taxa
+Preço do lanche: R$ 20
+👉 Taxa: 20 × 0,23 = R$ 4,60
+
+📌 Agora vem o principal!
+⭐ FÓRMULA DA MARGEM DE LUCRO
+💰 Lucro por unidade:
+
+Lucro = Preço de venda – (CP + CF + CV)
+
+📊 Margem de Lucro (%):
+
+Margem = (Lucro ÷ Preço de venda) × 100
+
+🧪 EXEMPLO COMPLETO PARA ENTENDER DE VEZ
+
+Você vende um lanche por R$ 20,00.
+
+Cálculo:
+
+Item	Valor
+CP (ingredientes + embalagem)	R$ 9,50
+CF por unidade	R$ 4,00
+CV (taxa iFood 23%)	R$ 4,60
+Custo total por lanche	R$ 18,10
+
+👉 Lucro por lanche:
+20 – 18,10 = R$ 1,90
+
+👉 Margem de lucro:
+(1,90 ÷ 20) × 100 = 9,5%
+
+➡️ Conclusão: vender por R$ 20 não compensa!
+Você precisa reajustar preço ou reduzir custo.
+
+🔥 QUAL MARGEM É BOA PARA LANCHES?
+
+Venda presencial: 30% a 60% de margem
+
+Venda pelo iFood: 20% a 30% de margem real
+
+Para conseguir isso:
+✔ compre mais barato (atacado)
+✔ padronize fichas técnicas dos lanches
+✔ calcule custo fixo corretamente
+✔ ajuste preços por categoria (pratos mais lucrativos seguram os menos lucrativos)
+
+🧾 DICA PRÁTICA (a melhor)
+
+Monte uma FICHA TÉCNICA para cada produto:
+
+Quanto de carne
+
+Quanto de pão
+
+Quanto de queijo
+
+Quanto de molho
+
+Preço real por grama/unidade
+
+Embalagem
+
+Taxa iFood
+
+Tempo de preparo
+
+Se quiser, eu posso montar uma planilha automática para você calcular tudo sem erro.
+
+🎯 Quer que eu monte para você:
+
+uma planilha de custo, lucro e preço ideal?
+
+a ficha técnica dos seus lanches?
+
+uma estratégia para crescer no Instagram e no iFood?
+
+É só me dizer e faço tudo passo a passo.

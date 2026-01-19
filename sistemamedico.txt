@@ -1,0 +1,23 @@
+SITEMA DE MEDICINA
+
+Input onde o cliente vai dgitar o que ele sente ou deseja 
+esse input vai capturar essas informações e vai comparar com o que cada perfil medico tem 
+ou seja se o cliente digitar na barra de pesquisa "dor de cabeça" vai aparacer o perfil do medico onde ele é o mais proximo do que foi pesquisado.
+
+
+
+
+Como vai funcionar?
+vai aparacer um catalogo de varios medicos de cada especialidade as
+
+Ao clicar em algum  dos medicos vão ter duas opções onde abrir uma chamada e cancelar
+ ao abrir a chamada 
+vai ter o perfil do medico onde vai aparecer as solicitações dos clientes com um contador 
+e vai ter o perfil do usuário onde vai aparecer as chamdas abertas
+
+
+
+Cardiologia: Sistema circulatório e coração.
+Dermatologia: Pele, cabelos e unhas.
+Neurologia: Sistema nervoso (cérebro, medula espinhal e nervos).
+Pediatria: Cuidados com a saúde de crianças e adolescentes.

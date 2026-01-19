@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Cadastro</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="formularios">
+    <form class="formulario" id="formCadastro">
+      <h1>Tela de Cadastro</h1>
+
+      <label for="nome">Nome Completo</label>
+      <input type="text" id="nome" required>
+
+      <label for="idade">Data de Nascimento</label>
+      <input type="date" id="idade" required>
+
+      <label for="cpf">CPF</label>
+      <input type="text" id="cpf" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" required>
+
+      <label for="repetirSenha">Repetir Senha</label>
+      <input type="password" id="repetirSenha" required>
+
+      <div class="botoes">
+        <button type="submit"  id="sub" class="confirmar">Confirmar</button>
+        <button type="reset" id="rest" class="cancelar">Cancelar</button>
+      </div>
+    </form>
+  </main>
+<script src="beckend.js"></script>
+</body>
+</html>
